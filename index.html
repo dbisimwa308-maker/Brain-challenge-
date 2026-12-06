@@ -1,4 +1,5 @@
 <!DOCTYPE html>
+<!DOCTYPE html>
 <html lang="en">
 <head>
 <meta charset="utf-8">
@@ -37,7 +38,7 @@ h1{font-size:clamp(1.9rem,8vw,2.8rem);margin:0 0 4px;letter-spacing:-.03em}
 <body>
 <main>
 <h1>Brain Challenge</h1>
-<p class="sub">10 questions: logic, math, English, geography and science. 20 seconds each.</p>
+<p class="sub">10 questions: logic, math, English, geography, science and general knowledge. 20 seconds each.</p>
 <section class="card" id="start">
   <p class="q">Answer fast to earn more points. Get 3 right in a row for a bonus.</p>
   <button class="btn" id="go" type="button">Start</button>
@@ -67,27 +68,34 @@ var BANK=[
 ["Logic","5 machines make 5 objects in 5 minutes. How many minutes for 100 machines to make 100 objects?",["100","20","5","1"],2,"Each machine makes 1 object in 5 minutes."],
 ["Logic","Mark has 3 daughters. Each daughter has one brother. How many children does Mark have?",["4","6","7","3"],0,"It is the same brother for all: 3 + 1 = 4."],
 ["Math","What is 15% of 240?",["32","36","38","40"],1,"10% = 24 and 5% = 12, so 36."],
-["Math","A shirt costs 80,000 RWF. The price goes down by 25%. What is the new price?",["55,000 RWF","60,000 RWF","65,000 RWF","75,000 RWF"],1,"25% of 80,000 is 20,000, so 60,000 RWF."],
+["Math","A shirt costs $80. The price goes down by 25%. What is the new price?",["$55","$60","$65","$75"],1,"25% of 80 is 20, so the new price is $60."],
 ["Math","What is 25²?",["525","600","625","650"],2,"25 × 25 = 625."],
-["Math","A book and a bookmark cost 11,000 RWF together. The book costs 10,000 RWF more than the bookmark. How much is the bookmark?",["1,000 RWF","500 RWF","1,500 RWF","250 RWF"],1,"Book 10,500 + bookmark 500 = 11,000, and the book is 10,000 more."],
+["Math","A book and a bookmark cost $11 together. The book costs $10 more than the bookmark. How much is the bookmark?",["$1","$0.50","$1.50","$0.25"],1,"Book $10.50 + bookmark $0.50 = $11, and the book is $10 more."],
 ["English","She ___ to school every day.",["go","goes","going","gone"],1,"With he, she or it, we add -s in the present simple: she goes."],
 ["English","What is the opposite of “ancient”?",["modern","old","small","slow"],0,"Ancient means very old. Modern means new."],
-["English","I have lived in Kigali ___ 2020.",["for","since","from","during"],1,"Use since with a starting point (2020) and for with a period (six years)."],
+["English","I have lived in this city ___ 2020.",["for","since","from","during"],1,"Use since with a starting point (2020) and for with a period (six years)."],
 ["English","Which word means almost the same as “big”?",["tiny","thin","huge","quiet"],2,"Huge means very big."],
 ["English","If I ___ rich, I would travel the world.",["was","am","be","were"],3,"In an “if” sentence about something unreal, we say “if I were”."],
 ["English","Which sentence is correct?",["He don’t have any money.","He doesn’t has any money.","He doesn’t have any money.","He not have any money."],2,"After doesn’t, we use the base verb: doesn’t have."],
 ["English","Which word means “to get better”?",["ignore","improve","destroy","forget"],1,"Improve means to become better."],
 ["English","What is the plural of “child”?",["childs","childen","children","childes"],2,"Child has an irregular plural: children."],
-["Geography","What is the capital city of Kenya?",["Kampala","Dodoma","Nairobi","Addis Ababa"],2,"Nairobi is the capital of Kenya."],
+["Geography","What is the capital city of Australia?",["Sydney","Melbourne","Canberra","Perth"],2,"Canberra is the capital. Sydney is bigger, but it is not the capital."],
+["Logic","What comes next: Monday, Wednesday, Friday, ?",["Saturday","Sunday","Tuesday","Monday"],1,"We skip one day each time: Friday, then Sunday."],
+["Math","What is the square root of 144?",["10","11","12","14"],2,"12 × 12 = 144."],
+["English","Choose the correct word: She is ___ than her sister.",["tall","taller","tallest","more tall"],1,"For two people we use the comparative: taller."],
+["English","What does the word “reluctant” mean?",["eager","unwilling","tired","lucky"],1,"Reluctant means not wanting to do something."],
+["Science","How many bones does an adult human have?",["106","206","306","406"],1,"An adult has 206 bones."],
+["General","What does “www” stand for in a web address?",["World Wide Web","Wide World Window","Web World Wire","World Web Window"],0,"WWW means World Wide Web."],
+["General","Which language has the most native speakers in the world?",["English","Spanish","Mandarin Chinese","Hindi"],2,"Mandarin Chinese has the most native speakers."],
 ["Geography","What is the longest river in Africa?",["Congo","Nile","Niger","Zambezi"],1,"The Nile is about 6,650 km long."],
-["Geography","Lake Kivu is on the border between Rwanda and which country?",["Uganda","Burundi","Tanzania","DR Congo"],3,"Lake Kivu lies between Rwanda and the Democratic Republic of the Congo."],
+["Geography","Which is the largest ocean on Earth?",["Atlantic","Indian","Arctic","Pacific"],3,"The Pacific Ocean covers about one third of the planet."],
 ["Geography","Which country is the biggest in Africa by area?",["Algeria","Nigeria","Egypt","Ethiopia"],0,"Algeria is the largest country in Africa."],
 ["Science","What is the chemical formula of water?",["CO2","O2","H2O","NaCl"],2,"Two hydrogen atoms and one oxygen atom: H2O."],
 ["Science","Which planet is closest to the Sun?",["Venus","Mercury","Mars","Earth"],1,"Mercury is the closest planet to the Sun."],
 ["Science","Which gas do plants take in from the air?",["Oxygen","Nitrogen","Carbon dioxide","Helium"],2,"Plants use carbon dioxide and sunlight to make food."],
 ["Science","What is the hardest natural substance?",["Gold","Iron","Quartz","Diamond"],3,"Diamond is the hardest natural material."],
-["General","In which year did Rwanda become independent?",["1960","1962","1975","1994"],1,"Rwanda became independent on 1 July 1962."],
-["General","In which city is the East African Community headquarters?",["Arusha","Kigali","Nairobi","Kampala"],0,"The EAC headquarters is in Arusha, Tanzania."],
+["General","In which year did World War II end?",["1939","1945","1950","1918"],1,"World War II ended in 1945."],
+["General","Who was the first person to walk on the Moon?",["Yuri Gagarin","Buzz Aldrin","Neil Armstrong","Michael Collins"],2,"Neil Armstrong walked on the Moon in 1969."],
 ["General","Who painted the Mona Lisa?",["Picasso","Van Gogh","Leonardo da Vinci","Michelangelo"],2,"Leonardo da Vinci painted it in the early 1500s."]
 ];
 var $=function(i){return document.getElementById(i)};
