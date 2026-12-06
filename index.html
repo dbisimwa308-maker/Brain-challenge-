@@ -1,0 +1,136 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Brain Challenge</title>
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;700&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#f4f7fb;--grid:#dbe4f2;--ink:#14213d;--card:#fff;--line:#14213d;--blue:#2f5bff;--ok:#12b886;--bad:#ff4f6d;--sun:#f6e05e;--muted:#5b6785;
+box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#121a2e;--grid:#1f2a46;--ink:#eef2ff;--card:#1a2442;--line:#eef2ff;--blue:#7d9bff;--ok:#3ddc9d;--bad:#ff7a92;--sun:#f6e05e;--muted:#a3afd0;color-scheme:dark}}
+*,*::before,*::after{box-sizing:inherit}
+html,body{margin:0;min-height:100%}
+body{background-color:var(--bg);background-image:linear-gradient(var(--grid) 1px,transparent 1px),linear-gradient(90deg,var(--grid) 1px,transparent 1px);background-size:28px 28px;color:var(--ink);font-family:"Space Grotesk","Segoe UI",system-ui,sans-serif;padding:18px;display:flex;justify-content:center}
+main{width:min(100%,560px)}
+h1{font-size:clamp(1.9rem,8vw,2.8rem);margin:0 0 4px;letter-spacing:-.03em}
+.sub{color:var(--muted);margin:0 0 16px}
+.card{background:var(--card);border:2px solid var(--line);border-radius:14px;padding:18px;box-shadow:5px 5px 0 var(--line)}
+.top{display:flex;justify-content:space-between;font-weight:700;margin-bottom:10px;gap:8px;flex-wrap:wrap}
+.tag{background:var(--sun);color:#14213d;border-radius:6px;padding:1px 9px;font-size:.9rem}
+.timer{height:10px;border:2px solid var(--line);border-radius:6px;overflow:hidden;margin-bottom:14px}
+.timer i{display:block;height:100%;width:100%;background:var(--blue);transform-origin:left}
+.q{font-size:1.3rem;font-weight:700;line-height:1.35;margin:0 0 14px}
+.opts{display:grid;gap:10px}
+.opt,.btn{font:inherit;font-weight:700;color:var(--ink);background:var(--card);border:2px solid var(--line);border-radius:10px;padding:12px 14px;text-align:left;cursor:pointer}
+.opt:hover:not(:disabled){background:var(--sun);color:#14213d}
+.opt.right{background:var(--ok);color:#06241a;border-color:var(--ok)}
+.opt.wrong{background:var(--bad);color:#2a0710;border-color:var(--bad)}
+.btn{background:var(--blue);color:#fff;border-color:var(--line);text-align:center;margin-top:12px;width:100%}
+.opt:focus-visible,.btn:focus-visible{outline:4px solid var(--blue);outline-offset:3px}
+.fb{margin:12px 0 0;font-weight:500;min-height:1.4em}
+.big{font-size:3.2rem;font-weight:700;margin:6px 0}
+.hide{display:none}
+@media (prefers-reduced-motion:reduce){*{transition:none!important}}
+</style>
+</head>
+<body>
+<main>
+<h1>Brain Challenge</h1>
+<p class="sub">10 questions: logic, math, English, geography and science. 20 seconds each.</p>
+<section class="card" id="start">
+  <p class="q">Answer fast to earn more points. Get 3 right in a row for a bonus.</p>
+  <button class="btn" id="go" type="button">Start</button>
+</section>
+<section class="card hide" id="play" aria-live="polite">
+  <div class="top"><span id="prog"></span><span class="tag" id="cat"></span><span id="score"></span></div>
+  <div class="timer"><i id="bar"></i></div>
+  <p class="q" id="q"></p>
+  <div class="opts" id="opts"></div>
+  <p class="fb" id="fb"></p>
+  <button class="btn hide" id="next" type="button">Next question</button>
+</section>
+<section class="card hide" id="end">
+  <p class="top">Final result</p>
+  <div class="big" id="fs"></div>
+  <p class="q" id="rank"></p>
+  <p id="sum"></p>
+  <button class="btn" id="again" type="button">Play again</button>
+</section>
+</main>
+<script>
+var BANK=[
+["Logic","2, 6, 18, 54, ?",["162","108","148","216"],0,"Each number is multiplied by 3."],
+["Logic","1, 4, 9, 16, 25, ?",["30","36","35","49"],1,"These are square numbers: 6 × 6 = 36."],
+["Logic","3, 5, 9, 17, 33, ?",["49","57","65","66"],2,"Add 2, 4, 8, 16, then 32: 33 + 32 = 65."],
+["Logic","1, 1, 2, 3, 5, 8, ?",["11","12","13","15"],2,"Fibonacci: 5 + 8 = 13."],
+["Logic","5 machines make 5 objects in 5 minutes. How many minutes for 100 machines to make 100 objects?",["100","20","5","1"],2,"Each machine makes 1 object in 5 minutes."],
+["Logic","Mark has 3 daughters. Each daughter has one brother. How many children does Mark have?",["4","6","7","3"],0,"It is the same brother for all: 3 + 1 = 4."],
+["Math","What is 15% of 240?",["32","36","38","40"],1,"10% = 24 and 5% = 12, so 36."],
+["Math","A shirt costs 80,000 RWF. The price goes down by 25%. What is the new price?",["55,000 RWF","60,000 RWF","65,000 RWF","75,000 RWF"],1,"25% of 80,000 is 20,000, so 60,000 RWF."],
+["Math","What is 25²?",["525","600","625","650"],2,"25 × 25 = 625."],
+["Math","A book and a bookmark cost 11,000 RWF together. The book costs 10,000 RWF more than the bookmark. How much is the bookmark?",["1,000 RWF","500 RWF","1,500 RWF","250 RWF"],1,"Book 10,500 + bookmark 500 = 11,000, and the book is 10,000 more."],
+["English","She ___ to school every day.",["go","goes","going","gone"],1,"With he, she or it, we add -s in the present simple: she goes."],
+["English","What is the opposite of “ancient”?",["modern","old","small","slow"],0,"Ancient means very old. Modern means new."],
+["English","I have lived in Kigali ___ 2020.",["for","since","from","during"],1,"Use since with a starting point (2020) and for with a period (six years)."],
+["English","Which word means almost the same as “big”?",["tiny","thin","huge","quiet"],2,"Huge means very big."],
+["English","If I ___ rich, I would travel the world.",["was","am","be","were"],3,"In an “if” sentence about something unreal, we say “if I were”."],
+["English","Which sentence is correct?",["He don’t have any money.","He doesn’t has any money.","He doesn’t have any money.","He not have any money."],2,"After doesn’t, we use the base verb: doesn’t have."],
+["English","Which word means “to get better”?",["ignore","improve","destroy","forget"],1,"Improve means to become better."],
+["English","What is the plural of “child”?",["childs","childen","children","childes"],2,"Child has an irregular plural: children."],
+["Geography","What is the capital city of Kenya?",["Kampala","Dodoma","Nairobi","Addis Ababa"],2,"Nairobi is the capital of Kenya."],
+["Geography","What is the longest river in Africa?",["Congo","Nile","Niger","Zambezi"],1,"The Nile is about 6,650 km long."],
+["Geography","Lake Kivu is on the border between Rwanda and which country?",["Uganda","Burundi","Tanzania","DR Congo"],3,"Lake Kivu lies between Rwanda and the Democratic Republic of the Congo."],
+["Geography","Which country is the biggest in Africa by area?",["Algeria","Nigeria","Egypt","Ethiopia"],0,"Algeria is the largest country in Africa."],
+["Science","What is the chemical formula of water?",["CO2","O2","H2O","NaCl"],2,"Two hydrogen atoms and one oxygen atom: H2O."],
+["Science","Which planet is closest to the Sun?",["Venus","Mercury","Mars","Earth"],1,"Mercury is the closest planet to the Sun."],
+["Science","Which gas do plants take in from the air?",["Oxygen","Nitrogen","Carbon dioxide","Helium"],2,"Plants use carbon dioxide and sunlight to make food."],
+["Science","What is the hardest natural substance?",["Gold","Iron","Quartz","Diamond"],3,"Diamond is the hardest natural material."],
+["General","In which year did Rwanda become independent?",["1960","1962","1975","1994"],1,"Rwanda became independent on 1 July 1962."],
+["General","In which city is the East African Community headquarters?",["Arusha","Kigali","Nairobi","Kampala"],0,"The EAC headquarters is in Arusha, Tanzania."],
+["General","Who painted the Mona Lisa?",["Picasso","Van Gogh","Leonardo da Vinci","Michelangelo"],2,"Leonardo da Vinci painted it in the early 1500s."]
+];
+var $=function(i){return document.getElementById(i)};
+var qs,i,score,streak,right,tmr,t0,locked,DUR=20000;
+function shuffle(a){a=a.slice();for(var k=a.length-1;k>0;k--){var j=Math.floor(Math.random()*(k+1));var t=a[k];a[k]=a[j];a[j]=t}return a}
+function show(id){["start","play","end"].forEach(function(s){$(s).classList.toggle("hide",s!==id)})}
+function begin(){qs=shuffle(BANK).slice(0,10);i=0;score=0;streak=0;right=0;show("play");ask()}
+function ask(){
+  var q=qs[i];locked=false;
+  $("prog").textContent="Question "+(i+1)+"/10";$("cat").textContent=q[0];$("score").textContent=score+" pts";
+  $("q").textContent=q[1];$("fb").textContent="";$("next").classList.add("hide");$("opts").innerHTML="";
+  shuffle(q[2].map(function(t,n){return{t:t,ok:n===q[3]}})).forEach(function(o){
+    var b=document.createElement("button");b.type="button";b.className="opt";b.textContent=o.t;b.dataset.ok=o.ok?"1":"";
+    b.addEventListener("click",function(){answer(b)});$("opts").appendChild(b);
+  });
+  t0=Date.now();clearInterval(tmr);
+  tmr=setInterval(function(){
+    var left=Math.max(0,1-(Date.now()-t0)/DUR);$("bar").style.transform="scaleX("+left+")";
+    if(left<=0){answer(null)}
+  },100);
+}
+function answer(b){
+  if(locked)return;locked=true;clearInterval(tmr);
+  var q=qs[i],ok=b&&b.dataset.ok==="1";
+  Array.prototype.forEach.call($("opts").children,function(o){o.disabled=true;if(o.dataset.ok)o.classList.add("right")});
+  if(ok){
+    var left=Math.max(0,1-(Date.now()-t0)/DUR);streak++;right++;
+    var gain=100+Math.round(left*50)+(streak>=3?25:0);score+=gain;
+    $("fb").textContent="Well done! +"+gain+" pts"+(streak>=3?" (streak of "+streak+")":"")+". "+q[4];
+  }else{
+    streak=0;if(b)b.classList.add("wrong");
+    $("fb").textContent=(b?"Not quite. ":"Time’s up. ")+q[4];
+  }
+  $("score").textContent=score+" pts";
+  $("next").textContent=i===9?"See my result":"Next question";$("next").classList.remove("hide");$("next").focus();
+}
+function nextQ(){i++;if(i>=10){finish()}else{ask()}}
+function finish(){
+  show("end");$("fs").textContent=score+" pts";
+  $("rank").textContent=right>=9?"Genius level":right>=7?"Strategist":right>=5?"Good instincts":"Warm-up done";
+  $("sum").textContent=right+" correct answers out of 10. Play again: the questions change every game.";
+}
+$("go").addEventListener("click",begin);$("again").addEventListener("click",begin);$("next").addEventListener("click",nextQ);
+</script>
+</body>
+</html>
