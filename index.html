@@ -109,36 +109,3 @@ function ask(){
   $("q").textContent=q[1];$("fb").textContent="";$("next").classList.add("hide");$("opts").innerHTML="";
   shuffle(q[2].map(function(t,n){return{t:t,ok:n===q[3]}})).forEach(function(o){
     var b=document.createElement("button");b.type="button";b.className="opt";b.textContent=o.t;b.dataset.ok=o.ok?"1":"";
-    b.addEventListener("click",function(){answer(b)});$("opts").appendChild(b);
-  });
-  t0=Date.now();clearInterval(tmr);
-  tmr=setInterval(function(){
-    var left=Math.max(0,1-(Date.now()-t0)/DUR);$("bar").style.transform="scaleX("+left+")";
-    if(left<=0){answer(null)}
-  },100);
-}
-function answer(b){
-  if(locked)return;locked=true;clearInterval(tmr);
-  var q=qs[i],ok=b&&b.dataset.ok==="1";
-  Array.prototype.forEach.call($("opts").children,function(o){o.disabled=true;if(o.dataset.ok)o.classList.add("right")});
-  if(ok){
-    var left=Math.max(0,1-(Date.now()-t0)/DUR);streak++;right++;
-    var gain=100+Math.round(left*50)+(streak>=3?25:0);score+=gain;
-    $("fb").textContent="Well done! +"+gain+" pts"+(streak>=3?" (streak of "+streak+")":"")+". "+q[4];
-  }else{
-    streak=0;if(b)b.classList.add("wrong");
-    $("fb").textContent=(b?"Not quite. ":"Time’s up. ")+q[4];
-  }
-  $("score").textContent=score+" pts";
-  $("next").textContent=i===9?"See my result":"Next question";$("next").classList.remove("hide");$("next").focus();
-}
-function nextQ(){i++;if(i>=10){finish()}else{ask()}}
-function finish(){
-  show("end");$("fs").textContent=score+" pts";
-  $("rank").textContent=right>=9?"Genius level":right>=7?"Strategist":right>=5?"Good instincts":"Warm-up done";
-  $("sum").textContent=right+" correct answers out of 10. Play again: the questions change every game.";
-}
-$("go").addEventListener("click",begin);$("again").addEventListener("click",begin);$("next").addEventListener("click",nextQ);
-</script>
-</body>
-</html>
